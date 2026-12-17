@@ -283,13 +283,14 @@ html.zw640 #cFeed .g3,html.zw640 #cFeed .g3.g4{grid-template-columns:1fr} html.z
       <div class="zoomctl" title="הגדלה / הקטנה של הטופס – הגודל נשמר, בלי לשנות את הדפדפן"><button type="button" id="zOut" title="הקטנת הטופס">−</button><span id="zVal">100%</span><button type="button" id="zIn" title="הגדלת הטופס">+</button><button type="button" id="zReset" title="חזרה לגודל רגיל (100%)">גודל רגיל</button></div>
       <button id="btnSave" class="primary" title="שמירת הטופס עם כל הנתונים כקובץ במחשב – בחירת תיקיית הפרויקט">שמירת טופס</button>
       <button id="btnReset" title="איפוס כל השדות לערכי ברירת המחדל">איפוס טופס</button>
+      <button id="btnSample" type="button" title="מילוי הטופס בפרויקט לדוגמה – לוח משני שמוזן מהלוח הראשי, כדי ללמוד איך הטופס עובד">מילוי דוגמה</button>
       <button id="btnInstTop" title="שיטות ההתקנה בחישוב – איור מהתקנות והדמיות">שיטות התקנה</button>
       <button id="btnScheme" title="הזנת סכמה עם אורכים וזרמים – בפיתוח">סכמה <span class="badge">בפיתוח</span></button>
       <button id="btnXlsx" type="button" title="ייצוא נתוני הקלט והתוצאות לקובץ Excel">ייצוא Excel</button>
       <button id="btnDoc" type="button" title="ייצוא נתוני הקלט והתוצאות לקובץ Word">ייצוא Word</button>
       <button id="btnPdf" type="button" title="הדפסה או שמירה כ-PDF (בטלפון – יוצר קובץ PDF לשמירה או שיתוף)">הדפסה / PDF</button>
     </div>
-    <div class="hsub"><p>משרד טיקטין · חתך וכמות כבלים, גיד הארקה, מפל מתח וזרם קצר מתפתח בלוח · כבלים רב-גידיים לפי טבלה 90.7, גידים חד-גידיים לפי טבלה 90.8</p><div class="app-version">גרסה V25 · עלתה לרשת 16/12/2026<span id="savedInfo"></span></div></div>
+    <div class="hsub"><p>משרד טיקטין · חתך וכמות כבלים, גיד הארקה, מפל מתח וזרם קצר מתפתח בלוח · כבלים רב-גידיים לפי טבלה 90.7, גידים חד-גידיים לפי טבלה 90.8</p><div class="app-version">גרסה V26 · עלתה לרשת 17/12/2026<span id="savedInfo"></span></div></div>
   </div>
 </header>
 
@@ -1423,6 +1424,12 @@ function curInstKind(){ const b=val('board'),s=val('src');
 function openInst(k){ $('instTitle').textContent = (k&&k.startsWith('g-')) ? 'שיטות התקנה – כבלים באדמה, טבלה 90.6' : 'שיטות התקנה – טבלאות 90.7 / 90.8'; $('instBody').innerHTML=instPage(k); $('ovInst').classList.add('on'); document.body.style.overflow='hidden'; }
 function closeInst(){ $('ovInst').classList.remove('on'); document.body.style.overflow=''; }
 $('btnReset').addEventListener('click',()=>{ location.href=location.pathname+location.search; });
+/* מילוי דוגמה: חיבור 3X400 מחברת החשמל, לוח משני 3X160 במרחק 60 מ׳ */
+$('btnSample').addEventListener('click',()=>{
+  applyState({radios:{src:'iec',board:'sec',mfrom:'station',iecCab:'a240',instMb:'air',instSec:'air'},fields:{conn:'400',Liec:'35',secIn:'160',Lsec:'60',maxLoad:'90',cos:'0.92'}});
+  try{ calc(); }catch(e){}
+  toast('הטופס מולא בדוגמה – לוח משני 3X160 שמוזן מלוח ראשי 3X400');
+});
 $('btnInstTop').addEventListener('click',()=>openInst(curInstKind()));
 window.addEventListener('beforeprint',()=>{ if($('ovInst').classList.contains('on')) document.body.classList.add('print-inst'); });
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-inst'));
